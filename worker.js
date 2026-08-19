@@ -1,1 +1,1 @@
-export default{fetch:r=>fetch("https://1.1.1.1/dns-query"+new URL(r.url).search,r)}
+export default{fetch:r=>fetch("https://cloudflare-dns.com/dns-query"+new URL(r.url).search,r)}
