@@ -7,10 +7,6 @@
 
 A tiny Cloudflare Worker that proxies your DNS-over-HTTPS requests with **zero bloat**. No servers. No config. Just a one-liner.
 
-```js
-export default{fetch:r=>fetch("https://cloudflare-dns.com/dns-query"+new URL(r.url).search,r)}
-```
-
 ---
 
 ## ✨ Why it's useful
