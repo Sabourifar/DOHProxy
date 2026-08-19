@@ -9,6 +9,14 @@ A tiny Cloudflare Worker that proxies your DNS-over-HTTPS requests with **zero b
 
 ---
 
+## 🎯 Why it exists
+
+Sometimes `https://cloudflare-dns.com/dns-query` isn't reachable directly — ISP-level blocking, network filtering, regional restrictions, or any other reason a DoH endpoint might be inaccessible where you are. This Worker sits in front of it, so your DoH client talks to *your* endpoint (which is much harder to block) instead of the official one.
+
+It also solves a second, related problem: `*.workers.dev` domains are sometimes blocked too, since they're a well-known, easily-filterable pattern. If that happens, you're not stuck — attach your own domain (or a subdomain of it) to the Worker in the Cloudflare dashboard. Your proxy then runs on a hostname only you control, sidestepping the `workers.dev` block entirely.
+
+---
+
 ## ✨ Why it's useful
 
 - ⚡ **Fast** — runs natively on V8, directly at Cloudflare's edge, no cold-start server to spin up
@@ -44,6 +52,14 @@ Point the proxy at any of these upstream resolvers:
 
 ### Wrangler CLI
 Create a Worker with Wrangler, paste the source, and deploy. Done.
+
+### Bypass a blocked workers.dev
+If `*.workers.dev` is inaccessible on your network, attach your own domain instead:
+1. Cloudflare dashboard → your Worker → **Settings > Domains & Routes > Add > Custom Domain**
+2. Enter a subdomain of a domain already on your Cloudflare account (e.g. `doh.yourdomain.com`)
+3. Cloudflare provisions the DNS record and TLS certificate automatically — no extra config needed
+
+Your proxy is now reachable at your own hostname instead of `workers.dev`.
 
 ---
 
