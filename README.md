@@ -1,5 +1,5 @@
 # ⚡ DOHProxy
-> A minimal DNS-over-HTTPS proxy on the edge — powered by Cloudflare Workers.
+A minimal Cloudflare Workers DoH proxy for bypassing endpoint blocking with your own private domain.
 
 ---
 
